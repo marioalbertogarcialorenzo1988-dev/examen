@@ -1,0 +1,472 @@
+﻿<div style="
+    background: linear-gradient(90deg, #000, #333);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ffdd00;
+    ">
+    <h1 style="margin:0; color:white;">Dashboard de Usuarios</h1>
+    <p style="margin:0; color:#ccc;">Gestión y control de usuarios del sistema</p>
+</div>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model List<examenEY.Models.Usuario>
+
+<h2>Usuarios</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Estatus</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var u in Model)
+        {
+            <tr>
+
+                <td>@u.Id</td>
+
+                <td>
+                    @u.Nombre @u.ApellidoPaterno
+                </td>
+
+                <td>@u.UsuarioNombre</td>
+
+                <td>@u.Correo</td>
+
+                <td>@u.Estatus</td>
+
+                <td>
+                    <button class="btn btn-warning" onclick="abrirModalEditar(@u.Id)">
+                        Editar
+                    </button>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+<br>
+
+<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalUsuario">
+    Agregar Usuario
+</button>
+
+<div class="modal fade" id="modalUsuario">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Nuevo Usuario</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input id="nombre" class="form-control mb-2" placeholder="Nombre">
+
+                <input id="apellidoPaterno" class="form-control mb-2" placeholder="Apellido Paterno">
+
+                <input id="apellidoMaterno" class="form-control mb-2" placeholder="Apellido Materno">
+
+                <input id="usuario" class="form-control mb-2" placeholder="Usuario">
+
+                <input id="correo" class="form-control mb-2" placeholder="Correo">
+
+                <input id="password" type="password" class="form-control mb-2" placeholder="Password">
+
+                <select id="estatus" class="form-control">
+                    <option value="true" selected>Activo</option>
+                    <option value="false">Inactivo</option>
+                    <option value="false">Eliminado</option>
+                </select>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="guardarUsuario()">
+                    Guardar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    function guardarUsuario(){
+
+    var pass = $("#password").val();
+    var aux = $("#nombre").val();
+
+    var regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{14,}$/;
+
+    if(!regex.test(pass)){
+    alert("Password debe tener:\n- 14 caracteres\n- Mayúscula\n- Minúscula\n- Número\n- Carácter especial");
+    return;
+    }
+    if(!regex.test(pass)){
+    alert("Password debe tener:\n- 14 caracteres\n- Mayúscula\n- Minúscula\n- Número\n- Carácter especial");
+    return;
+    }
+    
+
+    if (!aux || aux.trim() === "") {
+    alert("El nombre no puede estar vacío");
+    return;
+    }
+    aux = $("#apellidoPaterno").val();
+    if (!aux || aux.trim() === "") {
+    alert("El apellido paterno no puede estar vacío");
+    return;
+    }
+    aux = $("#usuario").val();
+    if (!aux || aux.trim() === "") {
+    alert("El nombre del usuario no puede estar vacío");
+    return;
+    }
+    aux = $("#correo").val();
+    if (!aux || aux.trim() === "") {
+    alert("El correo no puede estar vacío");
+    return;
+    }
+    pass = CryptoJS.MD5(pass).toString();
+    var usuario = {
+
+    Nombre: $("#nombre").val(),
+    ApellidoPaterno: $("#apellidoPaterno").val(),
+    ApellidoMaterno: $("#apellidoMaterno").val(),
+    UsuarioNombre: $("#usuario").val(),
+    Correo: $("#correo").val(),
+    Password: pass,
+    Estatus: $("#estatus").val()
+
+    };
+
+    $.ajax({
+
+    url: '/Usuarios/GuardarUsuario', // 👈 ESTE ES EL CORRECTO
+    type: 'POST',
+    data: usuario,
+
+    success: function () {
+    alert("Usuario guardado correctamente");
+    location.reload();
+    },
+
+    error: function () {
+    alert("Error en validación");
+    }
+
+    });
+
+    }
+
+</script>
+
+
+<script>
+
+    function editsuario(){
+
+    var pass = $("#editPassword").val();
+    var aux = $("#editNombre").val();
+
+    // var regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{14,}$/;
+
+    // if(!regex.test(pass)){
+    // alert("Password debe tener:\n- 14 caracteres\n- Mayúscula\n- Minúscula\n- Número\n- Carácter especial");
+    // return;
+    // }
+    // if(!regex.test(pass)){
+    // alert("Password debe tener:\n- 14 caracteres\n- Mayúscula\n- Minúscula\n- Número\n- Carácter especial");
+    // return;
+    // }
+
+    
+    if (!aux || aux.trim() === "") {
+    alert("El nombre no puede estar vacío");
+    return;
+    }
+    aux = $("#editApellidoPaterno").val();
+    if (!aux || aux.trim() === "") {
+    alert("El apellido paterno no puede estar vacío");
+    return;
+    }
+    aux = $("#editUsuario").val();
+    if (!aux || aux.trim() === "") {
+    alert("El nombre del usuario no puede estar vacío");
+    return;
+    }
+    aux = $("#editCorreo").val();
+    if (!aux || aux.trim() === "") {
+    alert("El correo no puede estar vacío");
+    return;
+    }
+    pass = CryptoJS.MD5(pass).toString();
+    var usuario = {
+
+    Nombre: $("#editNombre").val(),
+    ApellidoPaterno: $("#editApellidoPaterno").val(),
+    ApellidoMaterno: $("#editApellidoMaterno").val(),
+    UsuarioNombre: $("#editUsuario").val(),
+    Correo: $("#editCorreo").val(),
+    // Password: pass,
+    Estatus: $("#editEstatus").val()
+
+    };
+
+    $.ajax({
+
+    url: '/Usuarios/GuardarUsuario', // 👈 ESTE ES EL CORRECTO
+    type: 'POST',
+    data: usuario,
+
+    success: function () {
+    alert("Usuario guardado correctamente");
+    location.reload();
+    },
+
+    error: function () {
+    alert("Error en validación");
+    }
+
+    });
+
+    }
+
+</script>
+
+<div class="modal fade" id="modalEditar">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Editar Usuario</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="editId">
+
+                <input id="editNombre" class="form-control mb-2" placeholder="Nombre">
+                <input id="editApellidoPaterno" class="form-control mb-2" placeholder="Apellido Paterno">
+                <input id="editApellidoMaterno" class="form-control mb-2" placeholder="Apellido Materno">
+                <input id="editUsuario" class="form-control mb-2" placeholder="Usuario">
+                <input id="editCorreo" class="form-control mb-2" placeholder="Correo">
+                @* <input id="editPassword" type="password" class="form-control mb-2" placeholder="Password"> *@
+                <select id="editEstatus" class="form-control">
+                    <option value="Activo" selected>Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                    <option value="Eliminado">Eliminado</option>
+                </select>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="editsuario()">
+                    Guardar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+
+    function abrirModalEditar(id){
+
+    $.get('/Usuarios/ObtenerUsuario', { id: id }, function(u){
+
+    $("#editId").val(u.id);
+    $("#editNombre").val(u.nombre);
+    $("#editApellidoPaterno").val(u.apellidoPaterno);
+    $("#editApellidoMaterno").val(u.apellidoMaterno);
+    $("#editUsuario").val(u.usuarioNombre);
+    $("#editCorreo").val(u.correo);
+    $("#editEstatus").val("Activo");
+
+    var modal = new bootstrap.Modal(document.getElementById('modalEditar'));
+    modal.show();
+
+    });
+
+    }
+
+</script>
+<h3>Dashboard</h3>
+
+<div style="width: 50%;">
+    <canvas id="graficaEstatus"></canvas>
+</div>
+
+<br />
+
+<div style="width: 50%;">
+    <canvas id="graficaNombre"></canvas>
+</div>
+
+<script>
+
+    fetch('/Usuarios/UsuariosPorEstatus')
+    .then(res => res.json())
+    .then(data => {
+
+    const labels = data.map(x => x.estatus);
+    const valores = data.map(x => x.total);
+
+    new Chart(document.getElementById('graficaEstatus'), {
+    type: 'bar',
+    data: {
+    labels: labels,
+    datasets: [{
+    label: 'Usuarios por Estatus',
+    data: valores
+    }]
+    }
+    });
+
+    });
+
+    fetch('/Usuarios/UsuariosPorNombre')
+    .then(res => res.json())
+    .then(data => {
+
+    const labels = data.map(x => x.nombre);
+    const valores = data.map(x => x.total);
+
+    new Chart(document.getElementById('graficaNombre'), {
+    type: 'pie',
+    data: {
+    labels: labels,
+    datasets: [{
+    data: valores
+    }]
+    }
+    });
+
+    });
+
+</script>
+
+<style>
+    body {
+    background-color: #1c1c1c;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2, h3 {
+    color: #ffdd00; /* amarillo EY */
+    font-weight: bold;
+    }
+
+    /* TABLA */
+    table {
+    background-color: #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+    }
+
+    thead {
+    background-color: #000;
+    color: #ffdd00;
+    }
+
+    th, td {
+    padding: 12px !important;
+    text-align: center;
+    vertical-align: middle;
+    }
+
+    tbody tr {
+    border-bottom: 1px solid #444;
+    }
+
+    tbody tr:hover {
+    background-color: #3a3a3a;
+    transition: 0.3s;
+    }
+
+    /* BOTONES */
+    .btn-primary {
+    background-color: #ffdd00;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    }
+
+    .btn-primary:hover {
+    background-color: #e6c800;
+    }
+
+    .btn-warning {
+    background-color: #ffaa00;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    }
+
+    .btn-success {
+    background-color: #00c853;
+    border: none;
+    font-weight: bold;
+    }
+
+    /* MODAL */
+    .modal-content {
+    background-color: #2a2a2a;
+    color: white;
+    border-radius: 10px;
+    }
+
+    .modal-header {
+    border-bottom: 1px solid #444;
+    }
+
+    .modal-footer {
+    border-top: 1px solid #444;
+    }
+
+    /* INPUTS */
+    .form-control {
+    background-color: #1c1c1c;
+    color: white;
+    border: 1px solid #555;
+    }
+
+    .form-control:focus {
+    background-color: #1c1c1c;
+    color: white;
+    border-color: #ffdd00;
+    box-shadow: none;
+    }
+
+    select.form-control {
+    cursor: pointer;
+    }
+
+    /* GRÁFICAS */
+    canvas {
+    background-color: #2a2a2a;
+    padding: 10px;
+    border-radius: 10px;
+    }
+</style>

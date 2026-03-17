@@ -1,0 +1,149 @@
+﻿<div style="
+    background: linear-gradient(90deg, #000, #333);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ffdd00;
+    ">
+   
+    <p style="margin:0; color:#ccc;">Gestión y control de usuarios del sistema</p>
+</div>
+
+@*
+   @model examenEY.Models.LoginViewModel
+*@
+@{
+    @model examenEY.Models.LoginViewModel
+    <h2>Login</h2>
+
+    <form asp-action="Login" method="post">
+
+        <div class="mb-3">
+            <label>Usuario</label>
+            <input asp-for="NombreUsuario" class="form-control" />
+            <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <br>
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+
+    </form>
+
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+<style>
+    body {
+        background-color: #1c1c1c;
+        color: #fff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2, h3 {
+        color: #ffdd00; /* amarillo EY */
+        font-weight: bold;
+    }
+
+    /* TABLA */
+    table {
+        background-color: #2a2a2a;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #000;
+        color: #ffdd00;
+    }
+
+    th, td {
+        padding: 12px !important;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid #444;
+    }
+
+        tbody tr:hover {
+            background-color: #3a3a3a;
+            transition: 0.3s;
+        }
+
+    /* BOTONES */
+    .btn-primary {
+        background-color: #ffdd00;
+        border: none;
+        color: #000;
+        font-weight: bold;
+    }
+
+        .btn-primary:hover {
+            background-color: #e6c800;
+        }
+
+    .btn-warning {
+        background-color: #ffaa00;
+        border: none;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .btn-success {
+        background-color: #00c853;
+        border: none;
+        font-weight: bold;
+    }
+
+    /* MODAL */
+    .modal-content {
+        background-color: #2a2a2a;
+        color: white;
+        border-radius: 10px;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid #444;
+    }
+
+    .modal-footer {
+        border-top: 1px solid #444;
+    }
+
+    /* INPUTS */
+    .form-control {
+        background-color: #1c1c1c;
+        color: white;
+        border: 1px solid #555;
+    }
+
+        .form-control:focus {
+            background-color: #1c1c1c;
+            color: white;
+            border-color: #ffdd00;
+            box-shadow: none;
+        }
+
+    select.form-control {
+        cursor: pointer;
+    }
+
+    /* GRÁFICAS */
+    canvas {
+        background-color: #2a2a2a;
+        padding: 10px;
+        border-radius: 10px;
+    }
+</style>

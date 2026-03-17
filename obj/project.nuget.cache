@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "3qNzpKdMRzk=",
+  "success": true,
+  "projectFilePath": "C:\\proyectos\\examenEY\\examenEY.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\NANO\\.nuget\\packages\\npgsql\\10.0.2\\npgsql.10.0.2.nupkg.sha512",
+    "C:\\Users\\NANO\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.3\\microsoft.windowsdesktop.app.ref.10.0.3.nupkg.sha512",
+    "C:\\Users\\NANO\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.3\\microsoft.netcore.app.ref.10.0.3.nupkg.sha512",
+    "C:\\Users\\NANO\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.3\\microsoft.aspnetcore.app.ref.10.0.3.nupkg.sha512",
+    "C:\\Users\\NANO\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\10.0.3\\microsoft.netcore.app.host.win-x64.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
